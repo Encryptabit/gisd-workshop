@@ -48,26 +48,6 @@ Invoice InitiateInvoice(IInvoiceFactory invoiceFactory)
     ServiceDate endOfMonth = new(new DateOnly(today.Year, today.Month, daysInMonth));
 
     Invoice service = invoiceFactory.CreateDraft(company, endOfMonth, usd);
-    if (service is DraftInvoice draft) AddItems(draft);
 
     return service;
-}
-
-void AddItems(DraftInvoice draft)
-{
-    Currency usd = new("USD");
-    InvoiceItem item1 = new("Something", "Really, something", new Money(1, usd), 1);
-    InvoiceItem item2 = new("Something", "Really, something", new Money(1, usd), 2);
-
-    draft.Add(item1);
-    draft.Add(item2);
-
-    // RULE #4: PROTECT THE INVARIANTS
-    item1.UnitPrice = new Money(1, new Currency("EUR"));
-
-    Console.WriteLine($"Invoice ({draft.Currency}) to {draft.IssuedTo.Name}:");
-    foreach (IReadOnlyInvoiceItem item in draft.Items)
-    {
-        Console.WriteLine($"- {item.Name}: {item.Quantity} x {item.UnitPrice} = {item.TotalPrice}");
-    }
 }

@@ -3,7 +3,6 @@ using Gisd.Models.Common;
 namespace Gisd.Models.Invoicing;
 
 public class InvoiceItem(string name, string description, Money unitPrice, decimal quantity)
-    : IReadOnlyInvoiceItem
 {
     public string Name
     {
@@ -32,7 +31,4 @@ public class InvoiceItem(string name, string description, Money unitPrice, decim
     } = quantity;
 
     public Money TotalPrice => UnitPrice.Scale(Quantity);
-
-    public InvoiceItem DeepCopy() =>
-        new InvoiceItem(Name, Description, new Money(UnitPrice.Amount, UnitPrice.Currency), Quantity);
 }

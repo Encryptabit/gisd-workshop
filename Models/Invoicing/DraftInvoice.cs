@@ -13,8 +13,10 @@ public class DraftInvoice(
         ServiceOn = base.AsValidServiceDate(serviceOn);
     }
 
-    public new void Add(InvoiceItem item) =>
-        base.Add(item);
+    public void Add(InvoiceItem item)
+    {
+        base.ItemsRepresentation.Add(item);
+    }
 
     public IssuedInvoice Issue(InvoiceNumber number, IssueDate issuedOn)
     {
